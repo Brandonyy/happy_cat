@@ -9,6 +9,7 @@ import { adMgr } from '../../adWxDy/adMgr';
 import { apiMgr } from '../../adWxDy/apiMgr';
 import { eventType, pingtai } from '../../configs/pathName';
 import { bendiUtil } from '../../utils/bendiUtil';
+import { addGameClubButton } from './gameClub';
 const { ccclass, property } = _decorator;
 
 @ccclass('mainScene')
@@ -45,6 +46,9 @@ export class mainScene extends Component {
         apiMgr.topFenXiang();
         // dy
         this.isXianshiCebian();
+        if (gameData.pingtai === pingtai.wx) {
+            addGameClubButton(this.node.getChildByName('topUI'));
+        }
     }
 
     /**
